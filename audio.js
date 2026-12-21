@@ -6,21 +6,17 @@
 (function (global) {
   'use strict';
 
-  const STORAGE_KEY_MUTE = 'dimatulac_bunutan_mute_v1';
   let audioCtx = null;
-  let muted = false;
   let loloBuffer = null;
   let loloBufferPromise = null;
   let loloHtmlAudio = null;
 
+  // Clear any legacy mute flag so audio is always forced ON
   try {
-    muted = localStorage.getItem(STORAGE_KEY_MUTE) === '1';
-  } catch (_) {
-    muted = false;
-  }
+    localStorage.removeItem('dimatulac_bunutan_mute_v1');
+  } catch (_) {}
 
   function getContext() {
-    if (muted) return null;
     const Ctx = window.AudioContext || window.webkitAudioContext;
     if (!Ctx) return null;
     if (!audioCtx) {
@@ -30,6 +26,20 @@
       audioCtx.resume().catch(() => {});
     }
     return audioCtx;
+  }
+
+  // Unlock & preload audio on the user's very first tap so mobile Safari/Chrome always plays cleanly
+  function unlockAndPreload() {
+    const ctx = getContext();
+    if (ctx && typeof fetch === 'function' && window.location && window.location.protocol !== 'file:') {
+      loadLoloBuffer(ctx);
+    }
+  }
+
+  if (typeof document !== 'undefined' && document.addEventListener) {
+    ['pointerdown', 'touchstart', 'click', 'keydown'].forEach((ev) => {
+      document.addEventListener(ev, unlockAndPreload, { once: true, passive: true });
+    });
   }
 
   /**
@@ -173,12 +183,11 @@
   }
 
   function playLoloVoice() {
-    if (muted) return;
     const ctx = getContext();
 
     if (ctx && typeof fetch === 'function' && window.location && window.location.protocol !== 'file:') {
       loadLoloBuffer(ctx).then((buf) => {
-        if (!buf || muted) {
+        if (!buf) {
           playLoloHtmlAudioFallback();
           return;
         }
@@ -190,8 +199,8 @@
           const gain = ctx.createGain();
           const dur = buf.duration || 1.48;
           gain.gain.setValueAtTime(0.01, now);
-          gain.gain.linearRampToValueAtTime(1.32, now + 0.04);
-          gain.gain.setValueAtTime(1.32, Math.max(now + 0.1, now + dur - 0.18));
+          gain.gain.linearRampToValueAtTime(1.38, now + 0.04);
+          gain.gain.setValueAtTime(1.38, Math.max(now + 0.1, now + dur - 0.18));
           gain.gain.linearRampToValueAtTime(0.001, now + dur);
 
           src.connect(gain);
@@ -207,7 +216,6 @@
   }
 
   function playLoloHtmlAudioFallback() {
-    if (muted) return;
     try {
       if (!loloHtmlAudio) {
         loloHtmlAudio = new Audio('lolo-voice.aac');
@@ -224,19 +232,7 @@
   }
 
   function isMuted() {
-    return muted;
-  }
-
-  function setMuted(nextMuted) {
-    muted = Boolean(nextMuted);
-    try {
-      localStorage.setItem(STORAGE_KEY_MUTE, muted ? '1' : '0');
-    } catch (_) {}
-    return muted;
-  }
-
-  function toggleMute() {
-    return setMuted(!muted);
+    return false;
   }
 
   global.BunutanAudio = {
@@ -244,8 +240,7 @@
     playRevealFanfare,
     playHolidayGreetingChime,
     playLoloVoice,
-    isMuted,
-    setMuted,
-    toggleMute
+    unlockAndPreload,
+    isMuted
   };
 })(window);

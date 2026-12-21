@@ -42,9 +42,6 @@
     const ids = [
       'cloud-status-pill',
       'cloud-status-text',
-      'btn-toggle-sound',
-      'icon-sound-on',
-      'icon-sound-off',
       'header-user-pill',
       'header-user-label',
       'btn-logout',
@@ -364,13 +361,6 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
-  }
-
-  function updateSoundButtonUI() {
-    const muted = AudioFx ? AudioFx.isMuted() : true;
-    els['icon-sound-on'].classList.toggle('hidden', muted);
-    els['icon-sound-off'].classList.toggle('hidden', !muted);
-    els['btn-toggle-sound'].title = muted ? 'Sound muted (tap to unmute)' : 'Sound on (tap to mute)';
   }
 
   function updateCloudStatusUI({ status, detail, dbUrl, anonKey }) {
@@ -1350,14 +1340,6 @@
    * Event Binding & Bootstrap
    * ------------------------------------------------------------------ */
   function bindEvents() {
-    // Sound toggle
-    els['btn-toggle-sound'].addEventListener('click', () => {
-      if (!AudioFx) return;
-      const muted = AudioFx.toggleMute();
-      updateSoundButtonUI();
-      showToast(muted ? 'Sound effects muted.' : 'Festive sound effects enabled!');
-    });
-
     // 3-step login + PIN input sanitization
     els.groupButtons.forEach((btn) => {
       btn.addEventListener('click', () => handleSelectGroup(btn.dataset.group));
@@ -1541,7 +1523,6 @@
     const { syncedFromUrl } = loadOrInitState();
     loadSession();
     bindEvents();
-    updateSoundButtonUI();
     renderApp();
     initLoloPeek();
 
