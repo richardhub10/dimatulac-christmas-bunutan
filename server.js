@@ -19,7 +19,8 @@ const PUBLIC_FILES = new Set([
   '/audio.js',
   '/keepsake.js',
   '/cloud.js',
-  '/app.js'
+  '/app.js',
+  '/family-portrait.jpg'
 ]);
 
 const MIME_TYPES = {
@@ -29,6 +30,8 @@ const MIME_TYPES = {
   '.json': 'application/json; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
   '.ico': 'image/x-icon'
 };
 

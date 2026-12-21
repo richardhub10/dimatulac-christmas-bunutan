@@ -506,6 +506,79 @@ body {
   right: 0;
   height: 4px;
   background: linear-gradient(90deg, var(--crimson-700), var(--gold-400), var(--evergreen-700));
+  z-index: 3;
+}
+
+/* ==========================================================================
+   Dimatulac Family Watercolor Portrait Backdrop
+   ========================================================================== */
+.login-card {
+  background-color: #f6ede2;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(246, 237, 226, 0.94) 0%,
+      rgba(246, 237, 226, 0.86) 36%,
+      rgba(246, 237, 226, 0.52) 56%,
+      rgba(246, 237, 226, 0.14) 72%,
+      rgba(246, 237, 226, 0) 86%
+    ),
+    url('family-portrait.jpg');
+  background-size: 100% 100%, 100% auto;
+  background-position: top center, bottom center;
+  background-repeat: no-repeat;
+  padding-bottom: clamp(225px, 56vw, 345px);
+}
+
+.login-card .group-option,
+.login-card .form-select {
+  background: rgba(255, 252, 247, 0.84);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.login-card .group-option:hover {
+  background: rgba(255, 253, 250, 0.94);
+}
+
+.login-card .group-option[aria-checked='true'] {
+  background: linear-gradient(135deg, rgba(255, 249, 245, 0.94) 0%, rgba(255, 242, 243, 0.92) 100%);
+}
+
+.login-card .form-select:disabled {
+  background: rgba(245, 240, 230, 0.78);
+}
+
+.login-card .rules-footer {
+  background: rgba(255, 251, 244, 0.72);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border-radius: 12px;
+  border: 1px dashed rgba(200, 157, 46, 0.45);
+  padding: 0.7rem 0.85rem;
+  margin-top: 1.25rem;
+}
+
+.reveal-stage-card,
+.result-card {
+  background-color: #f8f1e8;
+}
+
+.reveal-stage-card::after,
+.result-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('family-portrait.jpg') bottom center / 100% auto no-repeat;
+  opacity: 0.14;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.reveal-stage-card > *,
+.result-card > * {
+  position: relative;
+  z-index: 1;
 }
 
 .card-corner-ornament {
@@ -2014,6 +2087,10 @@ body {
   .card {
     padding: 1.4rem 1.15rem;
     border-radius: 18px;
+  }
+
+  .login-card {
+    padding-bottom: clamp(205px, 60vw, 290px);
   }
 
   .group-selector {
