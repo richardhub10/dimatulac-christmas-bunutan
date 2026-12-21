@@ -8,6 +8,7 @@
   <meta name="description" content="Official Dimatulac Family Reunion Christmas Secret Santa (Bunutan) draw." />
   <link rel="preload" as="image" href="family-portrait.jpg" />
   <link rel="preload" as="image" href="lolo-peek.png" />
+  <link rel="preload" as="image" href="tito-peek.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -657,7 +658,40 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <!-- Loving Family Tribute: Lolo Peeking with Christmas Cheer -->
+  <!-- Loving Family Tribute (Left): Peeking Santa Portrait -->
+  <aside id="tito-peek-widget" class="lolo-peek-widget peek-left" aria-label="Family Christmas greeting">
+    <div id="tito-speech-bubble" class="lolo-speech-bubble bubble-left hidden" role="status" aria-live="polite">
+      <p id="tito-speech-text" class="lolo-speech-text">Merry Christmas, Dimatulac Family! &#127877;&#128526;&#10024;</p>
+    </div>
+
+    <div class="lolo-peek-stage">
+      <button
+        id="btn-tito-tuck"
+        type="button"
+        class="lolo-tuck-btn tuck-left"
+        title="Hide or show"
+        aria-label="Hide or show"
+      >&times;</button>
+
+      <button
+        id="btn-tito-peek"
+        type="button"
+        class="lolo-peek-btn peek-btn-left"
+        title="Tap for a Christmas greeting!"
+        aria-label="Tap for a Christmas greeting"
+      >
+        <span class="lolo-halo" aria-hidden="true"></span>
+        <img
+          src="tito-peek.png"
+          alt="Family member wearing a Christmas Santa hat peeking from the left"
+          class="lolo-peek-img tito-peek-img"
+          draggable="false"
+        />
+      </button>
+    </div>
+  </aside>
+
+  <!-- Loving Family Tribute (Right): Lolo Peeking with Christmas Cheer -->
   <aside id="lolo-peek-widget" class="lolo-peek-widget" aria-label="Lolo Christmas greeting">
     <div id="lolo-speech-bubble" class="lolo-speech-bubble hidden" role="status" aria-live="polite">
       <p id="lolo-speech-text" class="lolo-speech-text">Merry Christmas, Dimatulac Family! &#127876;&#10084;&#65039;</p>

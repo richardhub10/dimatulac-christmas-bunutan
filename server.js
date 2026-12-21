@@ -22,6 +22,7 @@ const PUBLIC_FILES = new Set([
   '/app.js',
   '/family-portrait.jpg',
   '/lolo-peek.png',
+  '/tito-peek.png',
   '/lolo-voice.mp3'
 ]);
 

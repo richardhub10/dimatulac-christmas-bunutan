@@ -133,7 +133,12 @@
       'lolo-speech-bubble',
       'lolo-speech-text',
       'btn-lolo-peek',
-      'btn-lolo-tuck'
+      'btn-lolo-tuck',
+      'tito-peek-widget',
+      'tito-speech-bubble',
+      'tito-speech-text',
+      'btn-tito-peek',
+      'btn-tito-tuck'
     ];
 
     ids.forEach((id) => {
@@ -1460,11 +1465,32 @@
     'Maswerte ka sa mabubunot mo! Bawal mandaya sa bunutan ah! 😄🎁',
     'Always watching over the whole Dimatulac Family this Christmas! 🎄✨'
   ];
+  const TITO_GREETINGS = [
+    'Merry Christmas, Dimatulac Family! 🎅😎✨',
+    'Porma muna bago bumunot! Ready na ba regalo mo? 😎🎁',
+    'Always cheering for the Dimatulac Family this Christmas! ❤️🎄',
+    'No peeking sa nabunot ng iba ah! Merry Christmas everyone! 🤫🎅'
+  ];
   let loloGreetingIdx = 0;
+  let titoGreetingIdx = 0;
   let loloBubbleTimer = null;
+  let titoBubbleTimer = null;
+
+  function hideTitoBubble() {
+    if (titoBubbleTimer) clearTimeout(titoBubbleTimer);
+    if (els['tito-speech-bubble']) els['tito-speech-bubble'].classList.add('hidden');
+    if (els['btn-tito-peek']) els['btn-tito-peek'].classList.remove('is-greeting');
+  }
+
+  function hideLoloBubble() {
+    if (loloBubbleTimer) clearTimeout(loloBubbleTimer);
+    if (els['lolo-speech-bubble']) els['lolo-speech-bubble'].classList.add('hidden');
+    if (els['btn-lolo-peek']) els['btn-lolo-peek'].classList.remove('is-greeting');
+  }
 
   function showLoloBubble(message, durationMs) {
     if (!els['lolo-speech-bubble'] || !els['lolo-speech-text']) return;
+    hideTitoBubble();
     if (loloBubbleTimer) clearTimeout(loloBubbleTimer);
 
     els['lolo-speech-text'].textContent = message;
@@ -1474,48 +1500,88 @@
       els['btn-lolo-peek'].classList.add('is-greeting');
     }
 
-    loloBubbleTimer = setTimeout(() => {
-      els['lolo-speech-bubble'].classList.add('hidden');
-      if (els['btn-lolo-peek']) {
-        els['btn-lolo-peek'].classList.remove('is-greeting');
-      }
-    }, durationMs || 5600);
+    loloBubbleTimer = setTimeout(hideLoloBubble, durationMs || 5600);
+  }
+
+  function showTitoBubble(message, durationMs) {
+    if (!els['tito-speech-bubble'] || !els['tito-speech-text']) return;
+    hideLoloBubble();
+    if (titoBubbleTimer) clearTimeout(titoBubbleTimer);
+
+    els['tito-speech-text'].textContent = message;
+    els['tito-speech-bubble'].classList.remove('hidden');
+
+    if (els['btn-tito-peek']) {
+      els['btn-tito-peek'].classList.add('is-greeting');
+    }
+
+    titoBubbleTimer = setTimeout(hideTitoBubble, durationMs || 5200);
   }
 
   function initLoloPeek() {
     const widget = els['lolo-peek-widget'];
-    if (!widget) return;
+    const titoWidget = els['tito-peek-widget'];
 
-    // Gentle Jose-Mari-Chan-style peek out after page settles
-    setTimeout(() => {
-      widget.classList.add('is-peeking');
-      showLoloBubble(LOLO_GREETINGS[0], 6800);
-    }, 1000);
+    if (widget) {
+      setTimeout(() => {
+        widget.classList.add('is-peeking');
+        showLoloBubble(LOLO_GREETINGS[0], 6400);
+      }, 950);
 
-    els['btn-lolo-peek'].addEventListener('click', () => {
-      if (widget.classList.contains('is-tucked')) {
-        widget.classList.remove('is-tucked');
-        els['btn-lolo-tuck'].innerHTML = '&times;';
-      }
-      loloGreetingIdx = loloGreetingIdx === 0 ? 1 : (loloGreetingIdx % (LOLO_GREETINGS.length - 1)) + 1;
-      showLoloBubble(LOLO_GREETINGS[loloGreetingIdx], 5600);
+      els['btn-lolo-peek'].addEventListener('click', () => {
+        if (widget.classList.contains('is-tucked')) {
+          widget.classList.remove('is-tucked');
+          els['btn-lolo-tuck'].innerHTML = '&times;';
+        }
+        loloGreetingIdx = loloGreetingIdx === 0 ? 1 : (loloGreetingIdx % (LOLO_GREETINGS.length - 1)) + 1;
+        showLoloBubble(LOLO_GREETINGS[loloGreetingIdx], 5600);
 
-      // Play Lolo's real voice ("Maswerte ka!")
-      if (AudioFx && AudioFx.playLoloVoice) {
-        AudioFx.playLoloVoice();
-      }
-    });
+        if (AudioFx && AudioFx.playLoloVoice) {
+          AudioFx.playLoloVoice();
+        }
+      });
 
-    els['btn-lolo-tuck'].addEventListener('click', (e) => {
-      e.stopPropagation();
-      const tucked = widget.classList.toggle('is-tucked');
-      els['btn-lolo-tuck'].innerHTML = tucked ? '&#8249;' : '&times;';
-      if (tucked && els['lolo-speech-bubble']) {
-        els['lolo-speech-bubble'].classList.add('hidden');
-      } else {
-        showLoloBubble(LOLO_GREETINGS[loloGreetingIdx], 4500);
-      }
-    });
+      els['btn-lolo-tuck'].addEventListener('click', (e) => {
+        e.stopPropagation();
+        const tucked = widget.classList.toggle('is-tucked');
+        els['btn-lolo-tuck'].innerHTML = tucked ? '&#8249;' : '&times;';
+        if (tucked) {
+          hideLoloBubble();
+        } else {
+          showLoloBubble(LOLO_GREETINGS[loloGreetingIdx], 4500);
+        }
+      });
+    }
+
+    if (titoWidget) {
+      setTimeout(() => {
+        titoWidget.classList.add('is-peeking');
+      }, 1350);
+
+      els['btn-tito-peek'].addEventListener('click', () => {
+        if (titoWidget.classList.contains('is-tucked')) {
+          titoWidget.classList.remove('is-tucked');
+          els['btn-tito-tuck'].innerHTML = '&times;';
+        }
+        showTitoBubble(TITO_GREETINGS[titoGreetingIdx], 5200);
+        titoGreetingIdx = (titoGreetingIdx + 1) % TITO_GREETINGS.length;
+
+        if (AudioFx && AudioFx.playHolidayGreetingChime) {
+          AudioFx.playHolidayGreetingChime();
+        }
+      });
+
+      els['btn-tito-tuck'].addEventListener('click', (e) => {
+        e.stopPropagation();
+        const tucked = titoWidget.classList.toggle('is-tucked');
+        els['btn-tito-tuck'].innerHTML = tucked ? '&#8250;' : '&times;';
+        if (tucked) {
+          hideTitoBubble();
+        } else {
+          showTitoBubble(TITO_GREETINGS[0], 4200);
+        }
+      });
+    }
   }
 
   async function init() {

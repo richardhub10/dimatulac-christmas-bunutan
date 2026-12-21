@@ -2522,26 +2522,81 @@ body::before {
 .lolo-peek-img {
   position: relative;
   display: block;
-  width: 152px;
+  width: 148px;
   height: auto;
   filter: drop-shadow(-4px 6px 14px rgba(0, 0, 0, 0.45)) drop-shadow(0 0 12px rgba(243, 213, 122, 0.28));
   user-select: none;
   -webkit-user-drag: none;
 }
 
+/* Mirrored Left-Side Peeking Santa Portrait */
+.lolo-peek-widget.peek-left {
+  right: auto;
+  left: 0;
+  align-items: flex-start;
+  transform: translateX(-110%);
+}
+
+.lolo-peek-widget.peek-left.is-peeking {
+  transform: translateX(0);
+}
+
+.lolo-peek-widget.peek-left.is-tucked {
+  transform: translateX(-74%);
+}
+
+.lolo-speech-bubble.bubble-left {
+  margin-right: 0;
+  margin-left: 0.75rem;
+  border-radius: 16px 16px 16px 4px;
+}
+
+.lolo-speech-bubble.bubble-left::after {
+  right: auto;
+  left: 18px;
+}
+
+.lolo-tuck-btn.tuck-left {
+  left: auto;
+  right: -4px;
+}
+
+.lolo-peek-btn.peek-btn-left {
+  transform: translate(-14px, 8px) rotate(10deg);
+  transform-origin: bottom left;
+}
+
+.lolo-peek-btn.peek-btn-left:hover,
+.lolo-peek-btn.peek-btn-left.is-greeting {
+  transform: translate(-2px, 2px) rotate(4deg) scale(1.04);
+}
+
+.tito-peek-img {
+  width: 132px;
+  filter: drop-shadow(4px 6px 14px rgba(0, 0, 0, 0.45)) drop-shadow(0 0 12px rgba(243, 213, 122, 0.28));
+}
+
 @media (max-width: 600px) {
   .lolo-peek-img {
-    width: 108px;
+    width: 98px;
+  }
+
+  .tito-peek-img {
+    width: 88px;
   }
 
   .lolo-speech-bubble {
-    max-width: 195px;
-    padding: 0.52rem 0.74rem;
-    margin-right: 0.55rem;
+    max-width: 188px;
+    padding: 0.5rem 0.72rem;
+    margin-right: 0.5rem;
+  }
+
+  .lolo-speech-bubble.bubble-left {
+    margin-left: 0.5rem;
   }
 
   .lolo-speech-text {
-    font-size: 0.74rem;
+    font-size: 0.73rem;
   }
 }
 
