@@ -9,6 +9,9 @@
   const STORAGE_KEY_MUTE = 'dimatulac_bunutan_mute_v1';
   let audioCtx = null;
   let muted = false;
+  let loloBuffer = null;
+  let loloBufferPromise = null;
+  let loloHtmlAudio = null;
 
   try {
     muted = localStorage.getItem(STORAGE_KEY_MUTE) === '1';
@@ -143,6 +146,83 @@
     });
   }
 
+  /**
+   * Preload & play Lolo's real voice ("Maswerte ka!") with smooth fade-out & warm gain.
+   * Falls back cleanly to HTMLAudioElement or holiday chime if unavailable.
+   */
+  function loadLoloBuffer(ctx) {
+    if (loloBuffer) return Promise.resolve(loloBuffer);
+    if (loloBufferPromise) return loloBufferPromise;
+
+    loloBufferPromise = fetch('lolo-voice.aac')
+      .then((res) => {
+        if (!res.ok) throw new Error('Audio fetch failed');
+        return res.arrayBuffer();
+      })
+      .then((arr) => ctx.decodeAudioData(arr))
+      .then((decoded) => {
+        loloBuffer = decoded;
+        return decoded;
+      })
+      .catch(() => {
+        loloBufferPromise = null;
+        return null;
+      });
+
+    return loloBufferPromise;
+  }
+
+  function playLoloVoice() {
+    if (muted) return;
+    const ctx = getContext();
+
+    if (ctx && typeof fetch === 'function' && window.location && window.location.protocol !== 'file:') {
+      loadLoloBuffer(ctx).then((buf) => {
+        if (!buf || muted) {
+          playLoloHtmlAudioFallback();
+          return;
+        }
+        try {
+          const now = ctx.currentTime;
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
+
+          const gain = ctx.createGain();
+          const dur = buf.duration || 1.48;
+          gain.gain.setValueAtTime(0.01, now);
+          gain.gain.linearRampToValueAtTime(1.32, now + 0.04);
+          gain.gain.setValueAtTime(1.32, Math.max(now + 0.1, now + dur - 0.18));
+          gain.gain.linearRampToValueAtTime(0.001, now + dur);
+
+          src.connect(gain);
+          gain.connect(ctx.destination);
+          src.start(now);
+        } catch (_) {
+          playLoloHtmlAudioFallback();
+        }
+      });
+    } else {
+      playLoloHtmlAudioFallback();
+    }
+  }
+
+  function playLoloHtmlAudioFallback() {
+    if (muted) return;
+    try {
+      if (!loloHtmlAudio) {
+        loloHtmlAudio = new Audio('lolo-voice.aac');
+      }
+      loloHtmlAudio.currentTime = 0;
+      loloHtmlAudio.volume = 1.0;
+      const p = loloHtmlAudio.play();
+      if (p && p.catch) {
+        p.catch(() => playHolidayGreetingChime());
+      }
+    } catch (_) {
+      playHolidayGreetingChime();
+    }
+  }
+
   function isMuted() {
     return muted;
   }
@@ -163,6 +243,7 @@
     playTick,
     playRevealFanfare,
     playHolidayGreetingChime,
+    playLoloVoice,
     isMuted,
     setMuted,
     toggleMute

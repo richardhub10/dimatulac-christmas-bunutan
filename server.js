@@ -21,7 +21,8 @@ const PUBLIC_FILES = new Set([
   '/cloud.js',
   '/app.js',
   '/family-portrait.jpg',
-  '/lolo-peek.png'
+  '/lolo-peek.png',
+  '/lolo-voice.aac'
 ]);
 
 const MIME_TYPES = {
@@ -33,6 +34,8 @@ const MIME_TYPES = {
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
+  '.aac': 'audio/aac',
+  '.mp3': 'audio/mpeg',
   '.ico': 'image/x-icon'
 };
 

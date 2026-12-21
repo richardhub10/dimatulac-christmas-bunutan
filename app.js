@@ -826,6 +826,18 @@
       if (Effects && Effects.launchConfetti) {
         Effects.launchConfetti('confetti-canvas', els['revealed-card']);
       }
+
+      // Heartwarming surprise: Lolo cheers "Maswerte ka!" right after the reveal!
+      setTimeout(() => {
+        if (els['lolo-peek-widget']) {
+          els['lolo-peek-widget'].classList.add('is-peeking');
+          els['lolo-peek-widget'].classList.remove('is-tucked');
+        }
+        showLoloBubble('Maswerte ka! Merry Christmas! I love you & I miss you! ❤️🎁', 6000);
+        if (AudioFx && AudioFx.playLoloVoice) {
+          AudioFx.playLoloVoice();
+        }
+      }, 950);
     };
 
     if (reducedMotion || eligiblePool.length === 0) {
@@ -1457,14 +1469,14 @@
   }
 
   /* ------------------------------------------------------------------
-   * Loving Family Tribute: Lolo Peeking Christmas Greetings
+   * Loving Family Tribute: Lolo Peeking Christmas Greetings + Real Voice
    * ------------------------------------------------------------------ */
   const LOLO_GREETINGS = [
-    'Merry Christmas, Dimatulac Family! 🎄❤️',
-    'Whenever I see girls and boys... ready na ba regalo niyo? 😄🎶',
-    'Bawal mandaya sa bunutan ah! Love you all! ❤️✨',
-    'Always watching over the whole family this Christmas! 🌟🎄',
-    'Tap the Gift Box na — excited na si Lolo sa exchange gift! 🎁😄'
+    'Tap Lolo to hear his voice! "Maswerte ka!" — Merry Christmas, I love you & miss you! ❤️🎄',
+    'Maswerte ka! Merry Christmas, Dimatulac Family! I love you all & I miss you! ❤️🎄',
+    'Merry Christmas, mga anak at apo! Miss na miss ko na kayong lahat! 🌟❤️',
+    'Maswerte ka sa mabubunot mo! Bawal mandaya sa bunutan ah! 😄🎁',
+    'Always watching over the whole Dimatulac Family this Christmas! 🎄✨'
   ];
   let loloGreetingIdx = 0;
   let loloBubbleTimer = null;
@@ -1485,7 +1497,7 @@
       if (els['btn-lolo-peek']) {
         els['btn-lolo-peek'].classList.remove('is-greeting');
       }
-    }, durationMs || 5200);
+    }, durationMs || 5600);
   }
 
   function initLoloPeek() {
@@ -1495,7 +1507,7 @@
     // Gentle Jose-Mari-Chan-style peek out after page settles
     setTimeout(() => {
       widget.classList.add('is-peeking');
-      showLoloBubble(LOLO_GREETINGS[0], 6200);
+      showLoloBubble(LOLO_GREETINGS[0], 6800);
     }, 1000);
 
     els['btn-lolo-peek'].addEventListener('click', () => {
@@ -1503,11 +1515,12 @@
         widget.classList.remove('is-tucked');
         els['btn-lolo-tuck'].innerHTML = '&times;';
       }
-      loloGreetingIdx = (loloGreetingIdx + 1) % LOLO_GREETINGS.length;
-      showLoloBubble(LOLO_GREETINGS[loloGreetingIdx], 5400);
+      loloGreetingIdx = loloGreetingIdx === 0 ? 1 : (loloGreetingIdx % (LOLO_GREETINGS.length - 1)) + 1;
+      showLoloBubble(LOLO_GREETINGS[loloGreetingIdx], 5600);
 
-      if (AudioFx && AudioFx.playHolidayGreetingChime) {
-        AudioFx.playHolidayGreetingChime();
+      // Play Lolo's real voice ("Maswerte ka!")
+      if (AudioFx && AudioFx.playLoloVoice) {
+        AudioFx.playLoloVoice();
       }
     });
 
