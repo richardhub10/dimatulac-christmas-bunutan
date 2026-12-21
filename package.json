@@ -1,0 +1,14 @@
+{
+  "name": "dimatulac-christmas-bunutan",
+  "version": "1.0.0",
+  "description": "Dimatulac Family Reunion Christmas Secret Santa (Bunutan) web application with Supabase live cloud sync.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test_algorithm.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "private": true
+}

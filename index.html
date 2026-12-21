@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dimatulac Family Reunion — Christmas Bunutan</title>
+  <meta name="description" content="Official Dimatulac Family Reunion Christmas Secret Santa (Bunutan) draw." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Snowfall & Confetti Layers -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Holiday Garland Bar -->
+  <div class="garland-bar" aria-hidden="true"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+            <circle cx="18" cy="18" r="17" fill="#9E1B26" stroke="#D4AF37" stroke-width="1.5" />
+            <path d="M18 6L20.5 13.2L28 13.5L22.1 18.2L24.2 25.5L18 21.2L11.8 25.5L13.9 18.2L8 13.5L15.5 13.2L18 6Z" fill="#F3D57A" />
+          </svg>
+        </span>
+        <div class="brand-text">
+          <span class="brand-title">Dimatulac Family</span>
+          <span class="brand-subtitle">Christmas Bunutan</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div id="cloud-status-pill" class="cloud-pill cloud-local" title="Storage sync status">
+          <span class="cloud-dot" aria-hidden="true"></span>
+          <span id="cloud-status-text">Local Mode</span>
+        </div>
+
+        <button id="btn-toggle-sound" type="button" class="btn btn-icon-header" title="Toggle festive sound effects" aria-label="Toggle festive sound effects">
+          <svg id="icon-sound-on" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M9.5 4.5L5.5 8H3v4h2.5l4 3.5v-11z" stroke-linejoin="round" />
+            <path d="M13 7.5a3.8 3.8 0 0 1 0 5M15.2 5.5a6.5 6.5 0 0 1 0 9" stroke-linecap="round" />
+          </svg>
+          <svg id="icon-sound-off" class="hidden" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M9.5 4.5L5.5 8H3v4h2.5l4 3.5v-11z" stroke-linejoin="round" />
+            <path d="M13 8l4 4M17 8l-4 4" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <div id="header-user-pill" class="user-pill hidden">
+          <span class="user-pill-dot" aria-hidden="true"></span>
+          <span id="header-user-label" class="user-pill-text"></span>
+        </div>
+
+        <button id="btn-logout" type="button" class="btn btn-ghost-light hidden">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M7.5 17H4.5A1.5 1.5 0 0 1 3 15.5v-11A1.5 1.5 0 0 1 4.5 3h3" stroke-linecap="round" />
+            <path d="M13 14l4-4-4-4M17 10H8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Logout / Switch User</span>
+        </button>
+
+        <button id="btn-open-admin" type="button" class="btn btn-admin-trigger" title="Organizer Panel">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="M10 2.5l6 2.5v4.8c0 3.7-2.6 6.9-6 7.7-3.4-.8-6-4-6-7.7V5l6-2.5z" stroke-linejoin="round" />
+            <path d="M7.8 10.2l1.6 1.6 3.1-3.3" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="admin-trigger-label">Organizer</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-container">
+    <!-- =========================================================
+         VIEW 1: 3-STEP LOGIN / IDENTIFICATION SCREEN
+    ========================================================= -->
+    <section id="login-view" class="view-section">
+      <div class="hero-intro">
+        <p class="eyebrow">Maligayang Pasko &bull; Family Reunion</p>
+        <h1 class="hero-heading">Dimatulac Christmas Bunutan</h1>
+        <p class="hero-lead">
+          Select your group, family, and name below to draw your Secret Santa. No email or password needed.
+        </p>
+      </div>
+
+      <div class="card login-card">
+        <div class="card-corner-ornament top-left" aria-hidden="true"></div>
+        <div class="card-corner-ornament top-right" aria-hidden="true"></div>
+
+        <form id="login-form" novalidate>
+          <!-- Step 1: Select Group -->
+          <div class="step-block" data-step="1">
+            <div class="step-header">
+              <span class="step-badge">1</span>
+              <div>
+                <h2 class="step-title">Select Group</h2>
+                <p class="step-desc">Adults draw Adults &bull; Kids draw Kids</p>
+              </div>
+            </div>
+
+            <div class="group-selector" role="radiogroup" aria-label="Select participant group">
+              <button type="button" class="group-option" data-group="Adults" role="radio" aria-checked="false">
+                <span class="group-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M12 3l1.9 4.5L19 9.5l-3.8 3.2L16.3 18 12 15.3 7.7 18l1.1-5.3L5 9.5l5.1-2L12 3z" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span class="group-meta">
+                  <span class="group-name">Adults</span>
+                  <span class="group-count" id="adults-count-label">27 participants</span>
+                </span>
+                <span class="group-check" aria-hidden="true"></span>
+              </button>
+
+              <button type="button" class="group-option" data-group="Kids" role="radio" aria-checked="false">
+                <span class="group-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="3" y="9" width="18" height="12" rx="2" />
+                    <path d="M12 9v12M3 13h18" />
+                    <path d="M12 9c-1.5-2.5-5-3-5-1s3.5 1 5 1zm0 0c1.5-2.5 5-3 5-1s-3.5 1-5 1z" />
+                  </svg>
+                </span>
+                <span class="group-meta">
+                  <span class="group-name">Kids</span>
+                  <span class="group-count" id="kids-count-label">9 participants</span>
+                </span>
+                <span class="group-check" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2: Select Family Name -->
+          <div class="step-block step-disabled" id="step-family-block" data-step="2">
+            <div class="step-header">
+              <span class="step-badge">2</span>
+              <div>
+                <label class="step-title" for="select-family">Select Family Name</label>
+                <p class="step-desc">You will never draw someone from your own family</p>
+              </div>
+            </div>
+
+            <div class="select-wrapper">
+              <select id="select-family" class="form-select" disabled required>
+                <option value="">Choose a group first...</option>
+              </select>
+              <span class="select-chevron" aria-hidden="true">
+                <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5.5 7.5L10 12l4.5-4.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </div>
+          </div>
+
+          <!-- Step 3: Select Your Name -->
+          <div class="step-block step-disabled" id="step-name-block" data-step="3">
+            <div class="step-header">
+              <span class="step-badge">3</span>
+              <div>
+                <label class="step-title" for="select-name">Select Your Name</label>
+                <p class="step-desc">Choose your own name to view or draw your match</p>
+              </div>
+            </div>
+
+            <div class="select-wrapper">
+              <select id="select-name" class="form-select" disabled required>
+                <option value="">Choose a family first...</option>
+              </select>
+              <span class="select-chevron" aria-hidden="true">
+                <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5.5 7.5L10 12l4.5-4.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </div>
+          </div>
+
+          <!-- Step 3b: Personal 4-Digit PIN Verification (shown only for locked names) -->
+          <div id="login-pin-block" class="personal-pin-box hidden">
+            <div class="personal-pin-header">
+              <span class="personal-pin-icon" aria-hidden="true">&#128274;</span>
+              <div>
+                <label for="login-pin-input" class="personal-pin-title">Enter Your Personal 4-Digit PIN</label>
+                <p id="login-pin-desc" class="personal-pin-desc">
+                  This name has already drawn. Enter your secret PIN to view your match.
+                </p>
+              </div>
+            </div>
+            <input
+              id="login-pin-input"
+              type="password"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              maxlength="4"
+              class="personal-pin-input"
+              placeholder="&bull;&bull;&bull;&bull;"
+              autocomplete="off"
+            />
+          </div>
+
+          <div id="login-error" class="inline-alert hidden" role="alert"></div>
+
+          <button id="btn-enter-bunutan" type="submit" class="btn btn-primary btn-lg btn-block" disabled>
+            <span id="btn-enter-label">Enter Bunutan</span>
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 10h12M11 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </form>
+
+        <div class="rules-footer">
+          <div class="rule-chip">
+            <span class="rule-dot"></span> Strict Group Separation
+          </div>
+          <div class="rule-chip">
+            <span class="rule-dot"></span> No Same-Family Draw
+          </div>
+          <div class="rule-chip">
+            <span class="rule-dot"></span> Guaranteed 1-to-1 Match
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 2: PERSONAL BUNUTAN DASHBOARD & REVEAL CARD
+    ========================================================= -->
+    <section id="dashboard-view" class="view-section hidden">
+      <div class="dashboard-greeting">
+        <span id="dash-group-badge" class="badge badge-gold"></span>
+        <h1 class="dash-heading">Maligayang Pasko, <span id="dash-user-name"></span>!</h1>
+        <p class="dash-identity">
+          Logged in as <strong id="dash-full-identity"></strong>
+        </p>
+      </div>
+
+      <!-- STATE A: UNREVEALED MYSTERY GIFT BOX + PIN SETUP + RAFFLE DRUM -->
+      <div id="unrevealed-card" class="card reveal-stage-card">
+        <div class="reveal-stage-header">
+          <span class="status-pill status-pending">
+            <span class="status-dot"></span> Ready to Draw
+          </span>
+          <p class="reveal-instruction">
+            Set a secret 4-digit PIN first so only you can re-open your draw later, then tap the gift box to spin the Bunutan!
+          </p>
+        </div>
+
+        <!-- Personal PIN Setup before drawing -->
+        <div id="setup-pin-panel" class="setup-pin-panel">
+          <label for="setup-pin-input" class="setup-pin-label">
+            Create Your Secret 4-Digit PIN <span class="required-tag">Required</span>
+          </label>
+          <p class="setup-pin-hint">
+            Example: your birth month &amp; day (e.g. <code>0514</code>). Nobody else can open your name without this PIN.
+          </p>
+          <input
+            id="setup-pin-input"
+            type="password"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            maxlength="4"
+            class="personal-pin-input"
+            placeholder="&bull;&bull;&bull;&bull;"
+            autocomplete="off"
+          />
+          <div id="setup-pin-error" class="inline-alert hidden" role="alert"></div>
+        </div>
+
+        <!-- Mystery Gift Box Trigger -->
+        <button
+          id="btn-gift-reveal"
+          type="button"
+          class="gift-box-trigger"
+          aria-label="Tap to spin and unwrap your Secret Santa gift box"
+        >
+          <div class="gift-glow" aria-hidden="true"></div>
+          <div class="gift-box" id="gift-box-visual">
+            <div class="gift-lid">
+              <div class="gift-bow">
+                <span class="bow-loop left"></span>
+                <span class="bow-loop right"></span>
+                <span class="bow-knot"></span>
+              </div>
+              <div class="gift-lid-ribbon"></div>
+            </div>
+            <div class="gift-body">
+              <div class="gift-ribbon-v"></div>
+              <div class="gift-ribbon-h"></div>
+              <div class="gift-tag">
+                <span>TAP TO</span>
+                <strong>SPIN &amp; DRAW</strong>
+              </div>
+            </div>
+          </div>
+          <span class="gift-cta-text">Tap the Gift Box to Spin &amp; Reveal</span>
+        </button>
+
+        <!-- Suspense Raffle / Drumroll Overlay (active during 2.2s spin) -->
+        <div id="raffle-drum-box" class="raffle-drum-box hidden" aria-live="polite">
+          <p class="raffle-eyebrow">&#10024; Drumroll Please... &#10024;</p>
+          <div class="raffle-window">
+            <div class="raffle-shine" aria-hidden="true"></div>
+            <div id="raffle-rolling-name" class="raffle-rolling-name">Shuffling...</div>
+            <div id="raffle-rolling-family" class="raffle-rolling-family">Dimatulac Family</div>
+          </div>
+          <p class="raffle-caption">Drawing your Secret Santa...</p>
+        </div>
+
+        <p class="lock-notice">
+          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="4" y="9" width="12" height="8" rx="2" />
+            <path d="M7 9V6.5a3 3 0 0 1 6 0V9" />
+          </svg>
+          Once drawn, your match is permanently locked with your personal 4-digit PIN.
+        </p>
+      </div>
+
+      <!-- STATE B: REVEALED & LOCKED RESULT CARD -->
+      <div id="revealed-card" class="card result-card hidden">
+        <div class="result-top-bar">
+          <span class="status-pill status-locked">
+            <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="4" y="9" width="12" height="8" rx="2" />
+              <path d="M7 9V6.5a3 3 0 0 1 6 0V9" />
+            </svg>
+            Draw Locked
+          </span>
+          <button id="btn-toggle-privacy" type="button" class="btn-privacy-toggle">
+            <span id="privacy-toggle-text">Hide Match</span>
+          </button>
+        </div>
+
+        <div id="match-visible-area" class="match-reveal-box">
+          <p class="match-lead">You are buying a gift for:</p>
+          <div class="match-name-banner">
+            <div class="match-ornament" aria-hidden="true">&#10022;</div>
+            <h2 id="recipient-name" class="recipient-name"></h2>
+            <p id="recipient-family" class="recipient-family"></p>
+          </div>
+          <p class="match-sentence" id="match-sentence"></p>
+        </div>
+
+        <div id="match-hidden-area" class="match-hidden-box hidden">
+          <div class="shield-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M3 12s3.5-7 9-7 9 7 9 7-3.5 7-9 7-9-7-9-7z" />
+              <path d="M3 3l18 18" stroke-linecap="round" />
+            </svg>
+          </div>
+          <p class="hidden-title">Secret Santa Hidden</p>
+          <p class="hidden-desc">Tap "Show Match" above when the coast is clear.</p>
+        </div>
+
+        <div class="result-actions-bar">
+          <button id="btn-save-keepsake" type="button" class="btn btn-gold btn-block">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <path d="M10 3v9.5M6.5 9.5L10 13l3.5-3.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M3.5 14.5v1.5A1.5 1.5 0 0 0 5 17.5h10a1.5 1.5 0 0 0 1.5-1.5v-1.5" stroke-linecap="round" />
+            </svg>
+            <span>Save Keepsake Ticket (PNG)</span>
+          </button>
+        </div>
+
+        <div class="result-meta-footer">
+          <div class="meta-item">
+            <span class="meta-label">Group Pool</span>
+            <span class="meta-value" id="meta-group-pool"></span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Drawn On</span>
+            <span class="meta-value" id="meta-drawn-time"></span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Status</span>
+            <span class="meta-value meta-verified">Locked &amp; Saved</span>
+          </div>
+        </div>
+
+        <div class="result-tip">
+          <strong>Tip:</strong> Screenshot or remember your Secret Santa! Your name is now <strong>locked</strong> on the login screen so nobody else can click your name and peek at your draw.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Subtle Footer -->
+  <footer class="site-footer">
+    <p>Dimatulac Family Reunion &bull; Merry Christmas &amp; Happy New Year</p>
+    <p class="footer-seed-note">Draw Code: <code id="footer-seed-code"></code></p>
+  </footer>
+
+  <!-- =========================================================
+       ADMIN / ORGANIZER MODAL (PIN-PROTECTED: 1225)
+  ========================================================= -->
+  <div id="admin-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <p class="modal-eyebrow">Organizer Controls</p>
+          <h2 id="admin-modal-title" class="modal-title">Bunutan Admin Panel</h2>
+        </div>
+        <button id="btn-close-admin" type="button" class="btn-icon-close" aria-label="Close Organizer Panel">
+          <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 5l10 10M15 5L5 15" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- PIN Gate -->
+      <div id="admin-pin-gate" class="modal-body pin-gate">
+        <div class="pin-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="4" y="11" width="16" height="10" rx="2" />
+            <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+          </svg>
+        </div>
+        <h3 class="pin-title">Enter Organizer PIN</h3>
+        <p class="pin-desc">Protected to keep Secret Santa pairings spoiler-free for everyone.</p>
+
+        <form id="admin-pin-form" class="pin-form" novalidate>
+          <input
+            id="admin-pin-input"
+            type="password"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            maxlength="8"
+            class="pin-input"
+            placeholder="&bull;&bull;&bull;&bull;"
+            autocomplete="off"
+            aria-label="Organizer PIN"
+          />
+          <div id="admin-pin-error" class="inline-alert hidden" role="alert"></div>
+          <button type="submit" class="btn btn-primary btn-block">Unlock Admin Panel</button>
+        </form>
+      </div>
+
+      <!-- Unlocked Admin Dashboard -->
+      <div id="admin-dashboard" class="modal-body hidden">
+        <!-- Summary Metrics -->
+        <div class="admin-stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Total Drawn</span>
+            <span class="stat-value" id="stat-total-drawn">0 / 36</span>
+            <div class="progress-track"><div class="progress-fill" id="progress-total"></div></div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Adults Drawn</span>
+            <span class="stat-value" id="stat-adults-drawn">0 / 27</span>
+            <div class="progress-track"><div class="progress-fill" id="progress-adults"></div></div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Kids Drawn</span>
+            <span class="stat-value" id="stat-kids-drawn">0 / 9</span>
+            <div class="progress-track"><div class="progress-fill" id="progress-kids"></div></div>
+          </div>
+        </div>
+
+        <!-- Multi-Phone Cloud Sync Card (Supabase) -->
+        <div class="cloud-sync-card">
+          <div class="cloud-sync-header">
+            <div>
+              <h3 class="cloud-sync-title">Real-Time Multi-Phone Cloud Sync (Supabase)</h3>
+              <p class="cloud-sync-sub" id="admin-cloud-status-desc">
+                Currently in Local Mode. Connect your free Supabase project to sync draws, PIN locks &amp; progress live across all family phones.
+              </p>
+            </div>
+            <span id="admin-cloud-badge" class="pill-status pending">Local Only</span>
+          </div>
+
+          <div class="cloud-sync-form">
+            <input
+              id="cloud-url-input"
+              type="url"
+              class="cloud-url-input"
+              placeholder="Supabase Project URL (https://xxxx.supabase.co)"
+              autocomplete="off"
+            />
+            <input
+              id="cloud-key-input"
+              type="password"
+              class="cloud-url-input"
+              placeholder="Supabase Public Anon Key"
+              autocomplete="off"
+            />
+            <button id="btn-connect-cloud" type="button" class="btn btn-primary btn-sm">Connect &amp; Sync</button>
+            <button id="btn-disconnect-cloud" type="button" class="btn btn-outline btn-sm hidden">Disconnect</button>
+          </div>
+          <div id="admin-cloud-error" class="inline-alert hidden" role="alert"></div>
+
+          <details class="cloud-guide">
+            <summary>How to set up free Supabase Multi-Phone Sync (3 steps)</summary>
+            <ol>
+              <li>Create a free project at <strong>supabase.com</strong>.</li>
+              <li>Open <strong>SQL Editor</strong>, paste the contents of <code>supabase_schema.sql</code>, and click <strong>Run</strong>.</li>
+              <li>Go to <strong>Project Settings &rarr; API</strong>, copy your <strong>Project URL</strong> and <strong>anon public key</strong>, paste them above, click <strong>Connect &amp; Sync</strong>, then click <strong>Copy Sync Link</strong> to share in the family GC!</li>
+            </ol>
+          </details>
+        </div>
+
+        <!-- Integrity & Seed Info -->
+        <div class="integrity-banner">
+          <div class="integrity-left">
+            <span class="integrity-badge" id="admin-validation-badge">Verified 1-to-1 Match</span>
+            <span class="integrity-meta">
+              Active Seed: <strong id="admin-seed-display"></strong> &bull;
+              Generated: <span id="admin-generated-time"></span>
+            </span>
+          </div>
+          <button id="btn-copy-sync-link" type="button" class="btn btn-outline btn-sm">
+            Copy Sync Link
+          </button>
+        </div>
+
+        <!-- Admin Action Toolbar -->
+        <div class="admin-toolbar">
+          <div class="toolbar-group">
+            <label class="toggle-switch">
+              <input type="checkbox" id="toggle-master-list" />
+              <span class="toggle-slider"></span>
+              <span class="toggle-label">Show Master List <small>(Spoilers!)</small></span>
+            </label>
+          </div>
+
+          <div class="toolbar-actions">
+            <button id="btn-export-csv" type="button" class="btn btn-outline btn-sm">Export CSV</button>
+            <button id="btn-export-json" type="button" class="btn btn-outline btn-sm">Export JSON</button>
+            <button id="btn-reset-pairings" type="button" class="btn btn-danger btn-sm">
+              Shuffle / Reset All Pairings
+            </button>
+          </div>
+        </div>
+
+        <!-- Inline Confirm Box for Reset -->
+        <div id="reset-confirm-box" class="confirm-banner hidden">
+          <p>
+            <strong>Re-shuffle all 36 pairings?</strong> This generates brand-new valid matches for Adults &amp; Kids and clears all current draw locks.
+          </p>
+          <div class="confirm-actions">
+            <button id="btn-cancel-reset" type="button" class="btn btn-outline btn-sm">Cancel</button>
+            <button id="btn-confirm-reset" type="button" class="btn btn-danger btn-sm">Yes, Generate New Pairings</button>
+          </div>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="admin-filters">
+          <div class="filter-pills" role="tablist" aria-label="Filter by group">
+            <button type="button" class="filter-pill active" data-filter-group="All">All (36)</button>
+            <button type="button" class="filter-pill" data-filter-group="Adults">Adults (27)</button>
+            <button type="button" class="filter-pill" data-filter-group="Kids">Kids (9)</button>
+          </div>
+
+          <div class="filter-pills" role="tablist" aria-label="Filter by status">
+            <button type="button" class="filter-pill active" data-filter-status="All">All Status</button>
+            <button type="button" class="filter-pill" data-filter-status="Drawn">Drawn</button>
+            <button type="button" class="filter-pill" data-filter-status="Pending">Not Yet</button>
+          </div>
+        </div>
+
+        <!-- Participant Table -->
+        <div class="table-container">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Participant</th>
+                <th>Group</th>
+                <th>Status</th>
+                <th>Login Lock</th>
+                <th id="th-recipient" class="hidden">Assigned Recipient</th>
+              </tr>
+            </thead>
+            <tbody id="admin-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Application Scripts (classic defer works on both file:// and HTTP servers) -->
+  <script defer src="data.js"></script>
+  <script defer src="algorithm.js"></script>
+  <script defer src="confetti.js"></script>
+  <script defer src="audio.js"></script>
+  <script defer src="keepsake.js"></script>
+  <script defer src="cloud.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
