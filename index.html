@@ -2,9 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#061a13" />
   <title>Dimatulac Family Reunion — Christmas Bunutan</title>
   <meta name="description" content="Official Dimatulac Family Reunion Christmas Secret Santa (Bunutan) draw." />
+  <link rel="preload" as="image" href="family-portrait.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -18,8 +20,28 @@
   <canvas id="snow-canvas" aria-hidden="true"></canvas>
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
 
-  <!-- Subtle Holiday Garland Bar -->
-  <div class="garland-bar" aria-hidden="true"></div>
+  <!-- Twinkling Christmas Fairy Lights Garland -->
+  <div class="fairy-lights-wrap" aria-hidden="true">
+    <div class="garland-bar"></div>
+    <ul class="fairy-lights">
+      <li class="bulb bulb-gold"></li>
+      <li class="bulb bulb-red"></li>
+      <li class="bulb bulb-green"></li>
+      <li class="bulb bulb-gold"></li>
+      <li class="bulb bulb-red"></li>
+      <li class="bulb bulb-gold"></li>
+      <li class="bulb bulb-green"></li>
+      <li class="bulb bulb-red"></li>
+      <li class="bulb bulb-gold"></li>
+      <li class="bulb bulb-green"></li>
+      <li class="bulb bulb-red"></li>
+      <li class="bulb bulb-gold"></li>
+      <li class="bulb bulb-green"></li>
+      <li class="bulb bulb-red"></li>
+      <li class="bulb bulb-gold"></li>
+      <li class="bulb bulb-green"></li>
+    </ul>
+  </div>
 
   <!-- Top Navigation Header -->
   <header class="site-header">
@@ -94,6 +116,25 @@
           <span class="budget-pill"><strong>Adults Budget:</strong> &#8369;500</span>
           <span class="budget-sep" aria-hidden="true">&bull;</span>
           <span class="budget-pill"><strong>Kids Budget:</strong> &#8369;300</span>
+        </div>
+
+        <!-- Live Family Bunutan Progress Meter (Spoiler-Free) -->
+        <div class="live-progress-card" aria-live="polite">
+          <div class="live-progress-top">
+            <span class="live-progress-label">
+              <span class="live-pulse-dot" aria-hidden="true"></span>
+              Family Draw Progress
+            </span>
+            <strong id="home-progress-count" class="live-progress-count">0 / 36 drawn</strong>
+          </div>
+          <div class="live-progress-track">
+            <div id="home-progress-fill" class="live-progress-fill"></div>
+          </div>
+          <div class="live-progress-sub">
+            <span id="home-progress-adults">Adults: 0 / 27</span>
+            <span aria-hidden="true">&bull;</span>
+            <span id="home-progress-kids">Kids: 0 / 9</span>
+          </div>
         </div>
       </div>
 
@@ -343,6 +384,10 @@
         </div>
 
         <div id="match-visible-area" class="match-reveal-box">
+          <div class="reveal-shimmer" aria-hidden="true"></div>
+          <div class="wax-seal" aria-hidden="true" title="Dimatulac Official Seal">
+            <span class="wax-seal-inner">D</span>
+          </div>
           <p class="match-lead">You are buying a gift for:</p>
           <div class="match-name-banner">
             <div class="match-ornament" aria-hidden="true">&#10022;</div>

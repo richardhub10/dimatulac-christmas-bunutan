@@ -39,6 +39,10 @@
     }
 
     function tick() {
+      if (document.visibilityState === 'hidden') {
+        rafId = null;
+        return;
+      }
       ctx.clearRect(0, 0, width, height);
       for (let i = 0; i < flakes.length; i++) {
         const f = flakes[i];
@@ -61,13 +65,21 @@
       rafId = requestAnimationFrame(tick);
     }
 
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'visible' && !rafId) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
     resize();
-    window.addEventListener('resize', resize);
+    window.addEventListener('resize', resize, { passive: true });
+    document.addEventListener('visibilitychange', onVisibilityChange);
     tick();
 
     return () => {
       if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener('resize', resize);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
     };
   }
 

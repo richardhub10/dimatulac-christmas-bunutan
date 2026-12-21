@@ -51,6 +51,10 @@
       'btn-open-admin',
       'login-view',
       'dashboard-view',
+      'home-progress-count',
+      'home-progress-fill',
+      'home-progress-adults',
+      'home-progress-kids',
       'login-form',
       'adults-count-label',
       'kids-count-label',
@@ -647,10 +651,34 @@
   /* ------------------------------------------------------------------
    * Dashboard, Suspense Raffle Animation, & Keepsake Ticket
    * ------------------------------------------------------------------ */
+  function renderHomeProgress() {
+    const totalCount = Data.ALL.length;
+    const adultsCount = Data.BY_GROUP.Adults.length;
+    const kidsCount = Data.BY_GROUP.Kids.length;
+    const adultsDrawn = Data.BY_GROUP.Adults.filter((p) => isParticipantDrawn(p.id)).length;
+    const kidsDrawn = Data.BY_GROUP.Kids.filter((p) => isParticipantDrawn(p.id)).length;
+    const totalDrawn = adultsDrawn + kidsDrawn;
+    const pct = totalCount > 0 ? Math.round((totalDrawn / totalCount) * 100) : 0;
+
+    if (els['home-progress-count']) {
+      els['home-progress-count'].textContent = `${totalDrawn} / ${totalCount} drawn`;
+    }
+    if (els['home-progress-fill']) {
+      els['home-progress-fill'].style.width = `${pct}%`;
+    }
+    if (els['home-progress-adults']) {
+      els['home-progress-adults'].textContent = `Adults: ${adultsDrawn} / ${adultsCount}`;
+    }
+    if (els['home-progress-kids']) {
+      els['home-progress-kids'].textContent = `Kids: ${kidsDrawn} / ${kidsCount}`;
+    }
+  }
+
   function renderApp() {
     els['footer-seed-code'].textContent = appState.seed;
     els['adults-count-label'].textContent = `${Data.BY_GROUP.Adults.length} participants • ${Data.BUDGET.Adults} budget`;
     els['kids-count-label'].textContent = `${Data.BY_GROUP.Kids.length} participants • ${Data.BUDGET.Kids} budget`;
+    renderHomeProgress();
 
     const user = currentUserId ? Data.getById(currentUserId) : null;
 
@@ -848,7 +876,7 @@
     }, 280);
   }
 
-  function handleSaveKeepsake() {
+  async function handleSaveKeepsake() {
     const user = currentUserId ? Data.getById(currentUserId) : null;
     if (!user) return;
     const claim = getClaim(user.id);
@@ -860,8 +888,9 @@
       return;
     }
 
+    els['btn-save-keepsake'].disabled = true;
     try {
-      Keepsake.generateAndDownloadTicket({
+      await Keepsake.generateAndDownloadTicket({
         giver: user,
         recipient,
         budget: Data.BUDGET[user.group] || '',
@@ -872,6 +901,8 @@
     } catch (err) {
       console.error('Failed to generate keepsake ticket:', err);
       showToast('Could not save image. Try taking a screenshot instead.');
+    } finally {
+      els['btn-save-keepsake'].disabled = false;
     }
   }
 
