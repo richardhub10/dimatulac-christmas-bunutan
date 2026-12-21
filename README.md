@@ -9,7 +9,7 @@ A responsive, festive Christmas Secret Santa ("Bunutan") web app for the Dimatul
 - **Suspense Raffle Drumroll & Sound Effects:** Animated 2-second name spin with Web Audio festive chimes (plus Mute toggle) and celebratory confetti.
 - **One-Tap Keepsake Ticket (PNG):** High-resolution downloadable Christmas Bunutan ticket.
 - **Real-Time Multi-Phone Sync (Supabase):** Atomic per-participant draw claims and live progress sync across all devices.
-- **Organizer Panel (PIN: `1225`):** Live progress board, spoiler-protected Master List toggle, Shuffle/Reset All Pairings, Unlock/Reset forgotten PINs, and JSON/CSV backup export.
+- **Organizer Panel (Double-Locked):** Live progress board, spoiler-protected Master List toggle, Shuffle/Reset All Pairings, Unlock/Reset forgotten PINs, and JSON/CSV backup export.
 
 ## Deploy to Railway
 1. Connect this GitHub repository in [Railway](https://railway.app).

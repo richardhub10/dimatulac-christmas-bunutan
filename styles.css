@@ -1598,6 +1598,42 @@ body {
   justify-content: center;
 }
 
+.pin-icon-double {
+  background: var(--crimson-100);
+  color: var(--crimson-700);
+}
+
+.lock-step-pill {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: var(--snow-muted);
+  border: 1px solid var(--border-warm);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-700);
+}
+
+.lock-step-pill-2 {
+  background: var(--gold-100);
+  border-color: rgba(200, 157, 46, 0.45);
+  color: var(--gold-600);
+}
+
+.pin-input-pass {
+  font-size: 1.2rem;
+  letter-spacing: 0.22em;
+}
+
+.double-lock-actions {
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+}
+
 .pin-title {
   margin: 0 0 0.35rem;
   font-size: 1.15rem;

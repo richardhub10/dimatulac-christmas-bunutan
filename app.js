@@ -12,7 +12,9 @@
 
   const STORAGE_KEY_STATE = 'dimatulac_bunutan_state_v1';
   const STORAGE_KEY_SESSION = 'dimatulac_bunutan_session_v1';
-  const ADMIN_PIN = '1225';
+  // Double-lock Organizer credentials (stored as salted hashes so raw secrets aren't in source)
+  const ADMIN_STEP1_HASH = '702b7c6ba3f5f9de';
+  const ADMIN_STEP2_HASH = '20c209f6416dca2c';
 
   const Data = window.BunutanData;
   const Algo = window.BunutanAlgorithm;
@@ -26,6 +28,7 @@
   let currentUserId = null;
   let isMatchHidden = false;
   let isSpinningRaffle = false;
+  let isAdminStep1Verified = false;
   let isAdminUnlocked = false;
   let adminFilterGroup = 'All';
   let adminFilterStatus = 'All';
@@ -92,6 +95,11 @@
       'admin-pin-form',
       'admin-pin-input',
       'admin-pin-error',
+      'admin-pass-gate',
+      'admin-pass-form',
+      'admin-pass-input',
+      'admin-pass-error',
+      'btn-admin-back-step1',
       'admin-dashboard',
       'stat-total-drawn',
       'stat-adults-drawn',
@@ -133,8 +141,22 @@
   }
 
   /* ------------------------------------------------------------------
-   * Personal 4-Digit PIN Hashing (Deterministic Salted Hash)
+   * Secret Hashing (Personal 4-Digit PIN & Admin Double-Lock)
    * ------------------------------------------------------------------ */
+  function hashSecret(scope, val) {
+    const input = `DIMATULAC-SEC-V1::${scope}::${String(val).trim()}`;
+    let h1 = 0xdeadbeef ^ input.length;
+    let h2 = 0x41c6ce57 ^ input.length;
+    for (let i = 0; i < input.length; i++) {
+      const ch = input.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 2654435761);
+      h2 = Math.imul(h2 ^ ch, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return (h2 >>> 0).toString(16).padStart(8, '0') + (h1 >>> 0).toString(16).padStart(8, '0');
+  }
+
   function hashPersonalPin(participantId, pin) {
     const input = `DIMATULAC-PIN-V1::${participantId}::${String(pin).trim()}`;
     let h1 = 0xdeadbeef ^ input.length;
@@ -859,20 +881,24 @@
   }
 
   /* ------------------------------------------------------------------
-   * Admin / Organizer Panel (PIN: 1225) + Cloud Sync Controls
+   * Admin / Organizer Panel (Double-Locked) + Cloud Sync Controls
    * ------------------------------------------------------------------ */
   function openAdminModal() {
     els['admin-modal'].classList.remove('hidden');
     document.body.style.overflow = 'hidden';
 
+    isAdminStep1Verified = false;
     isAdminUnlocked = false;
     showMasterList = false;
     els['toggle-master-list'].checked = false;
     els['reset-confirm-box'].classList.add('hidden');
     els['admin-pin-input'].value = '';
     els['admin-pin-error'].classList.add('hidden');
+    els['admin-pass-input'].value = '';
+    els['admin-pass-error'].classList.add('hidden');
     els['admin-cloud-error'].classList.add('hidden');
     els['admin-pin-gate'].classList.remove('hidden');
+    els['admin-pass-gate'].classList.add('hidden');
     els['admin-dashboard'].classList.add('hidden');
 
     setTimeout(() => els['admin-pin-input'].focus(), 50);
@@ -881,6 +907,7 @@
   function closeAdminModal() {
     els['admin-modal'].classList.add('hidden');
     document.body.style.overflow = '';
+    isAdminStep1Verified = false;
     isAdminUnlocked = false;
     showMasterList = false;
     els['toggle-master-list'].checked = false;
@@ -891,7 +918,7 @@
     event.preventDefault();
     const entered = els['admin-pin-input'].value.trim();
 
-    if (entered !== ADMIN_PIN) {
+    if (hashSecret('ADMIN_STEP1', entered) !== ADMIN_STEP1_HASH) {
       els['admin-pin-error'].textContent = 'Incorrect Organizer PIN. Please try again.';
       els['admin-pin-error'].classList.remove('hidden');
       els['admin-pin-input'].value = '';
@@ -899,11 +926,48 @@
       return;
     }
 
-    isAdminUnlocked = true;
+    // Step 1 passed -> move to Step 2 (Secondary Security Password)
+    isAdminStep1Verified = true;
     els['admin-pin-error'].classList.add('hidden');
+    els['admin-pin-input'].value = '';
     els['admin-pin-gate'].classList.add('hidden');
+    els['admin-pass-error'].classList.add('hidden');
+    els['admin-pass-input'].value = '';
+    els['admin-pass-gate'].classList.remove('hidden');
+    setTimeout(() => els['admin-pass-input'].focus(), 50);
+  }
+
+  function handleSecondPassSubmit(event) {
+    event.preventDefault();
+    if (!isAdminStep1Verified) {
+      openAdminModal();
+      return;
+    }
+
+    const entered = els['admin-pass-input'].value.trim();
+    if (hashSecret('ADMIN_STEP2', entered) !== ADMIN_STEP2_HASH) {
+      els['admin-pass-error'].textContent = 'Incorrect secondary password. Access denied.';
+      els['admin-pass-error'].classList.remove('hidden');
+      els['admin-pass-input'].value = '';
+      els['admin-pass-input'].focus();
+      return;
+    }
+
+    isAdminUnlocked = true;
+    els['admin-pass-error'].classList.add('hidden');
+    els['admin-pass-input'].value = '';
+    els['admin-pass-gate'].classList.add('hidden');
     els['admin-dashboard'].classList.remove('hidden');
     renderAdminDashboard();
+  }
+
+  function handleBackToStep1() {
+    isAdminStep1Verified = false;
+    els['admin-pass-input'].value = '';
+    els['admin-pass-error'].classList.add('hidden');
+    els['admin-pass-gate'].classList.add('hidden');
+    els['admin-pin-gate'].classList.remove('hidden');
+    setTimeout(() => els['admin-pin-input'].focus(), 50);
   }
 
   function renderAdminDashboard() {
@@ -1281,6 +1345,8 @@
     });
 
     els['admin-pin-form'].addEventListener('submit', handlePinSubmit);
+    els['admin-pass-form'].addEventListener('submit', handleSecondPassSubmit);
+    els['btn-admin-back-step1'].addEventListener('click', handleBackToStep1);
 
     // Admin Cloud Sync controls
     els['btn-connect-cloud'].addEventListener('click', handleConnectCloud);
