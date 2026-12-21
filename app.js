@@ -131,7 +131,12 @@
       'btn-confirm-reset',
       'th-recipient',
       'admin-table-body',
-      'toast'
+      'toast',
+      'lolo-peek-widget',
+      'lolo-speech-bubble',
+      'lolo-speech-text',
+      'btn-lolo-peek',
+      'btn-lolo-tuck'
     ];
 
     ids.forEach((id) => {
@@ -1451,6 +1456,73 @@
     });
   }
 
+  /* ------------------------------------------------------------------
+   * Loving Family Tribute: Lolo Peeking Christmas Greetings
+   * ------------------------------------------------------------------ */
+  const LOLO_GREETINGS = [
+    'Merry Christmas, Dimatulac Family! 🎄❤️',
+    'Whenever I see girls and boys... ready na ba regalo niyo? 😄🎶',
+    'Bawal mandaya sa bunutan ah! Love you all! ❤️✨',
+    'Always watching over the whole family this Christmas! 🌟🎄',
+    'Tap the Gift Box na — excited na si Lolo sa exchange gift! 🎁😄'
+  ];
+  let loloGreetingIdx = 0;
+  let loloBubbleTimer = null;
+
+  function showLoloBubble(message, durationMs) {
+    if (!els['lolo-speech-bubble'] || !els['lolo-speech-text']) return;
+    if (loloBubbleTimer) clearTimeout(loloBubbleTimer);
+
+    els['lolo-speech-text'].textContent = message;
+    els['lolo-speech-bubble'].classList.remove('hidden');
+
+    if (els['btn-lolo-peek']) {
+      els['btn-lolo-peek'].classList.add('is-greeting');
+    }
+
+    loloBubbleTimer = setTimeout(() => {
+      els['lolo-speech-bubble'].classList.add('hidden');
+      if (els['btn-lolo-peek']) {
+        els['btn-lolo-peek'].classList.remove('is-greeting');
+      }
+    }, durationMs || 5200);
+  }
+
+  function initLoloPeek() {
+    const widget = els['lolo-peek-widget'];
+    if (!widget) return;
+
+    // Gentle Jose-Mari-Chan-style peek out after page settles
+    setTimeout(() => {
+      widget.classList.add('is-peeking');
+      showLoloBubble(LOLO_GREETINGS[0], 6200);
+    }, 1000);
+
+    els['btn-lolo-peek'].addEventListener('click', () => {
+      if (widget.classList.contains('is-tucked')) {
+        widget.classList.remove('is-tucked');
+        els['btn-lolo-tuck'].innerHTML = '&times;';
+      }
+      loloGreetingIdx = (loloGreetingIdx + 1) % LOLO_GREETINGS.length;
+      showLoloBubble(LOLO_GREETINGS[loloGreetingIdx], 5400);
+
+      if (AudioFx && AudioFx.playHolidayGreetingChime) {
+        AudioFx.playHolidayGreetingChime();
+      }
+    });
+
+    els['btn-lolo-tuck'].addEventListener('click', (e) => {
+      e.stopPropagation();
+      const tucked = widget.classList.toggle('is-tucked');
+      els['btn-lolo-tuck'].innerHTML = tucked ? '&#8249;' : '&times;';
+      if (tucked && els['lolo-speech-bubble']) {
+        els['lolo-speech-bubble'].classList.add('hidden');
+      } else {
+        showLoloBubble(LOLO_GREETINGS[loloGreetingIdx], 4500);
+      }
+    });
+  }
+
   async function init() {
     cacheElements();
     const { syncedFromUrl } = loadOrInitState();
@@ -1458,6 +1530,7 @@
     bindEvents();
     updateSoundButtonUI();
     renderApp();
+    initLoloPeek();
 
     if (Effects && Effects.initSnowfall) {
       Effects.initSnowfall('snow-canvas');

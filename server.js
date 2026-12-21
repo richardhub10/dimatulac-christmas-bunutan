@@ -20,7 +20,8 @@ const PUBLIC_FILES = new Set([
   '/keepsake.js',
   '/cloud.js',
   '/app.js',
-  '/family-portrait.jpg'
+  '/family-portrait.jpg',
+  '/lolo-peek.png'
 ]);
 
 const MIME_TYPES = {

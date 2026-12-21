@@ -108,6 +108,41 @@
     });
   }
 
+  /**
+   * Play a gentle, warm holiday music-box chime when tapping Lolo.
+   */
+  function playHolidayGreetingChime() {
+    const ctx = getContext();
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+    const phrase = [
+      { freq: 659.25, delay: 0.0, dur: 0.28 },  // E5
+      { freq: 739.99, delay: 0.14, dur: 0.28 }, // F#5
+      { freq: 783.99, delay: 0.28, dur: 0.32 }, // G5
+      { freq: 987.77, delay: 0.44, dur: 0.38 }, // B5
+      { freq: 880.0, delay: 0.62, dur: 0.35 },  // A5
+      { freq: 783.99, delay: 0.78, dur: 0.65 }  // G5
+    ];
+
+    phrase.forEach((n) => {
+      const start = now + n.delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(n.freq, start);
+
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(0.12, start + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + n.dur);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + n.dur + 0.02);
+    });
+  }
+
   function isMuted() {
     return muted;
   }
@@ -127,6 +162,7 @@
   global.BunutanAudio = {
     playTick,
     playRevealFanfare,
+    playHolidayGreetingChime,
     isMuted,
     setMuted,
     toggleMute

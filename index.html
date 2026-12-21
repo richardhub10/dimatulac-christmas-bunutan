@@ -7,6 +7,7 @@
   <title>Dimatulac Family Reunion — Christmas Bunutan</title>
   <meta name="description" content="Official Dimatulac Family Reunion Christmas Secret Santa (Bunutan) draw." />
   <link rel="preload" as="image" href="family-portrait.jpg" />
+  <link rel="preload" as="image" href="lolo-peek.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -666,6 +667,39 @@
 
   <!-- Toast Notification -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Loving Family Tribute: Lolo Peeking with Christmas Cheer -->
+  <aside id="lolo-peek-widget" class="lolo-peek-widget" aria-label="Lolo Christmas greeting">
+    <div id="lolo-speech-bubble" class="lolo-speech-bubble hidden" role="status" aria-live="polite">
+      <p id="lolo-speech-text" class="lolo-speech-text">Merry Christmas, Dimatulac Family! &#127876;&#10084;&#65039;</p>
+    </div>
+
+    <div class="lolo-peek-stage">
+      <button
+        id="btn-lolo-tuck"
+        type="button"
+        class="lolo-tuck-btn"
+        title="Hide or show Lolo"
+        aria-label="Hide or show Lolo"
+      >&times;</button>
+
+      <button
+        id="btn-lolo-peek"
+        type="button"
+        class="lolo-peek-btn"
+        title="Tap Lolo for a Christmas greeting!"
+        aria-label="Tap Lolo for a Christmas greeting"
+      >
+        <span class="lolo-halo" aria-hidden="true"></span>
+        <img
+          src="lolo-peek.png"
+          alt="Lolo warmly peeking from the side for Christmas"
+          class="lolo-peek-img"
+          draggable="false"
+        />
+      </button>
+    </div>
+  </aside>
 
   <!-- Application Scripts (classic defer works on both file:// and HTTP servers) -->
   <script defer src="data.js"></script>

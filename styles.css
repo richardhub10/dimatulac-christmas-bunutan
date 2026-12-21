@@ -2386,6 +2386,165 @@ body::before {
   }
 }
 
+/* ==========================================================================
+   Loving Family Tribute: Lolo Peeking From the Side (Jose Mari Chan Style!)
+   ========================================================================== */
+.lolo-peek-widget {
+  position: fixed;
+  right: 0;
+  bottom: env(safe-area-inset-bottom, 0px);
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  pointer-events: none;
+  transform: translateX(110%);
+  transition: transform 0.75s cubic-bezier(0.34, 1.38, 0.64, 1);
+}
+
+.lolo-peek-widget.is-peeking {
+  transform: translateX(0);
+}
+
+.lolo-peek-widget.is-tucked {
+  transform: translateX(74%);
+}
+
+.lolo-peek-widget.is-tucked .lolo-speech-bubble {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lolo-speech-bubble {
+  position: relative;
+  pointer-events: auto;
+  max-width: 225px;
+  margin-right: 0.75rem;
+  margin-bottom: 0.45rem;
+  padding: 0.62rem 0.88rem;
+  border-radius: 16px 16px 4px 16px;
+  background: linear-gradient(155deg, #fffdf9 0%, #fcf4e1 100%);
+  border: 1.5px solid var(--gold-400);
+  box-shadow: 0 12px 28px rgba(4, 18, 12, 0.42);
+  color: var(--ink-900);
+  animation: popReveal 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lolo-speech-bubble::after {
+  content: '';
+  position: absolute;
+  right: 18px;
+  bottom: -7px;
+  width: 12px;
+  height: 12px;
+  background: #fcf4e1;
+  border-right: 1.5px solid var(--gold-400);
+  border-bottom: 1.5px solid var(--gold-400);
+  transform: rotate(45deg);
+}
+
+.lolo-speech-text {
+  margin: 0;
+  font-size: 0.79rem;
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--evergreen-900);
+}
+
+.lolo-peek-stage {
+  position: relative;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: flex-end;
+}
+
+.lolo-tuck-btn {
+  position: absolute;
+  top: 2px;
+  left: -4px;
+  z-index: 4;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid rgba(243, 213, 122, 0.55);
+  background: rgba(6, 26, 19, 0.85);
+  color: var(--gold-300);
+  font-size: 0.85rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0.72;
+  transition: opacity 0.18s ease, transform 0.18s ease, background-color 0.18s ease;
+}
+
+.lolo-tuck-btn:hover {
+  opacity: 1;
+  background: var(--crimson-700);
+  color: #ffffff;
+  transform: scale(1.08);
+}
+
+.lolo-peek-btn {
+  position: relative;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  display: block;
+  transform: translate(16px, 8px) rotate(-11deg);
+  transform-origin: bottom right;
+  transition: transform 0.32s cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+
+.lolo-peek-btn:hover,
+.lolo-peek-btn.is-greeting {
+  transform: translate(2px, 2px) rotate(-5deg) scale(1.04);
+}
+
+.lolo-peek-btn:focus-visible {
+  outline: 2px solid var(--gold-300);
+  outline-offset: 2px;
+  border-radius: 16px;
+}
+
+.lolo-halo {
+  position: absolute;
+  inset: 8% 10% 10% 10%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(243, 213, 122, 0.38) 0%, rgba(212, 175, 55, 0) 70%);
+  pointer-events: none;
+}
+
+.lolo-peek-img {
+  position: relative;
+  display: block;
+  width: 152px;
+  height: auto;
+  filter: drop-shadow(-4px 6px 14px rgba(0, 0, 0, 0.45)) drop-shadow(0 0 12px rgba(243, 213, 122, 0.28));
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+@media (max-width: 600px) {
+  .lolo-peek-img {
+    width: 108px;
+  }
+
+  .lolo-speech-bubble {
+    max-width: 195px;
+    padding: 0.52rem 0.74rem;
+    margin-right: 0.55rem;
+  }
+
+  .lolo-speech-text {
+    font-size: 0.74rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
