@@ -22,7 +22,7 @@ const PUBLIC_FILES = new Set([
   '/app.js',
   '/family-portrait.jpg',
   '/lolo-peek.png',
-  '/lolo-voice.aac'
+  '/lolo-voice.mp3'
 ]);
 
 const MIME_TYPES = {

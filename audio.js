@@ -164,7 +164,7 @@
     if (loloBuffer) return Promise.resolve(loloBuffer);
     if (loloBufferPromise) return loloBufferPromise;
 
-    loloBufferPromise = fetch('lolo-voice.aac')
+    loloBufferPromise = fetch('lolo-voice.mp3')
       .then((res) => {
         if (!res.ok) throw new Error('Audio fetch failed');
         return res.arrayBuffer();
@@ -197,10 +197,10 @@
           src.buffer = buf;
 
           const gain = ctx.createGain();
-          const dur = buf.duration || 1.48;
+          const dur = buf.duration || 2.71;
           gain.gain.setValueAtTime(0.01, now);
-          gain.gain.linearRampToValueAtTime(1.38, now + 0.04);
-          gain.gain.setValueAtTime(1.38, Math.max(now + 0.1, now + dur - 0.18));
+          gain.gain.linearRampToValueAtTime(1.08, now + 0.04);
+          gain.gain.setValueAtTime(1.08, Math.max(now + 0.1, now + dur - 0.14));
           gain.gain.linearRampToValueAtTime(0.001, now + dur);
 
           src.connect(gain);
@@ -218,7 +218,7 @@
   function playLoloHtmlAudioFallback() {
     try {
       if (!loloHtmlAudio) {
-        loloHtmlAudio = new Audio('lolo-voice.aac');
+        loloHtmlAudio = new Audio('lolo-voice.mp3');
       }
       loloHtmlAudio.currentTime = 0;
       loloHtmlAudio.volume = 1.0;
