@@ -55,6 +55,10 @@
 
     return {
       RAW_GROUPS,
+      BUDGET: Object.freeze({
+        Adults: '₱500',
+        Kids: '₱300'
+      }),
       ALL: Object.freeze(list),
       BY_ID: Object.freeze(byId),
       BY_GROUP: Object.freeze({

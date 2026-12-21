@@ -83,6 +83,7 @@
       'match-sentence',
       'btn-save-keepsake',
       'meta-group-pool',
+      'meta-gift-budget',
       'meta-drawn-time',
       'footer-seed-code',
       'admin-modal',
@@ -626,8 +627,8 @@
    * ------------------------------------------------------------------ */
   function renderApp() {
     els['footer-seed-code'].textContent = appState.seed;
-    els['adults-count-label'].textContent = `${Data.BY_GROUP.Adults.length} participants`;
-    els['kids-count-label'].textContent = `${Data.BY_GROUP.Kids.length} participants`;
+    els['adults-count-label'].textContent = `${Data.BY_GROUP.Adults.length} participants • ${Data.BUDGET.Adults} budget`;
+    els['kids-count-label'].textContent = `${Data.BY_GROUP.Kids.length} participants • ${Data.BUDGET.Kids} budget`;
 
     const user = currentUserId ? Data.getById(currentUserId) : null;
 
@@ -656,7 +657,8 @@
     els['login-view'].classList.add('hidden');
     els['dashboard-view'].classList.remove('hidden');
 
-    els['dash-group-badge'].textContent = `${user.group} Bunutan Pool`;
+    const poolBudget = Data.BUDGET[user.group] || '';
+    els['dash-group-badge'].textContent = `${user.group} Bunutan Pool • ${poolBudget} Budget`;
     els['dash-user-name'].textContent = user.name;
     els['dash-full-identity'].textContent = `${user.name} (${user.family})`;
 
@@ -686,6 +688,7 @@
         `You are buying a gift for: <strong>${escapeHtml(recipient.name)}</strong> (${escapeHtml(recipient.family)})`;
 
       els['meta-group-pool'].textContent = `${user.group} Pool`;
+      els['meta-gift-budget'].textContent = Data.BUDGET[user.group] || '—';
       els['meta-drawn-time'].textContent = formatDateTime(claim.revealedAt);
 
       updatePrivacyView();
@@ -839,6 +842,7 @@
       Keepsake.generateAndDownloadTicket({
         giver: user,
         recipient,
+        budget: Data.BUDGET[user.group] || '',
         drawnDateText: formatDateTime(claim.revealedAt),
         seed: appState.seed
       });

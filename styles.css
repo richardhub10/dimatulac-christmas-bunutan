@@ -445,6 +445,31 @@ body {
   font-weight: 600;
 }
 
+.budget-banner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.75rem;
+  margin-top: 0.95rem;
+  padding: 0.46rem 1.05rem;
+  border-radius: 999px;
+  background: rgba(212, 175, 55, 0.16);
+  border: 1px solid rgba(243, 213, 122, 0.48);
+  color: var(--ink-on-dark);
+  font-size: 0.86rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+}
+
+.budget-pill strong {
+  color: var(--gold-300);
+  font-weight: 700;
+}
+
+.budget-sep {
+  color: rgba(243, 213, 122, 0.55);
+}
+
 .badge {
   display: inline-flex;
   align-items: center;
@@ -1433,6 +1458,11 @@ body {
 
 .meta-verified {
   color: var(--evergreen-700);
+}
+
+.meta-budget {
+  color: var(--crimson-700);
+  font-weight: 800;
 }
 
 .result-tip {

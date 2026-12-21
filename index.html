@@ -90,6 +90,11 @@
         <p class="hero-lead">
           Select your group, family, and name below to draw your Secret Santa. No email or password needed.
         </p>
+        <div class="budget-banner" aria-label="Gift budget">
+          <span class="budget-pill"><strong>Adults Budget:</strong> &#8369;500</span>
+          <span class="budget-sep" aria-hidden="true">&bull;</span>
+          <span class="budget-pill"><strong>Kids Budget:</strong> &#8369;300</span>
+        </div>
       </div>
 
       <div class="card login-card">
@@ -116,7 +121,7 @@
                 </span>
                 <span class="group-meta">
                   <span class="group-name">Adults</span>
-                  <span class="group-count" id="adults-count-label">27 participants</span>
+                  <span class="group-count" id="adults-count-label">27 participants &bull; &#8369;500 budget</span>
                 </span>
                 <span class="group-check" aria-hidden="true"></span>
               </button>
@@ -131,7 +136,7 @@
                 </span>
                 <span class="group-meta">
                   <span class="group-name">Kids</span>
-                  <span class="group-count" id="kids-count-label">9 participants</span>
+                  <span class="group-count" id="kids-count-label">9 participants &bull; &#8369;300 budget</span>
                 </span>
                 <span class="group-check" aria-hidden="true"></span>
               </button>
@@ -374,12 +379,12 @@
             <span class="meta-value" id="meta-group-pool"></span>
           </div>
           <div class="meta-item">
-            <span class="meta-label">Drawn On</span>
-            <span class="meta-value" id="meta-drawn-time"></span>
+            <span class="meta-label">Gift Budget</span>
+            <span class="meta-value meta-budget" id="meta-gift-budget"></span>
           </div>
           <div class="meta-item">
-            <span class="meta-label">Status</span>
-            <span class="meta-value meta-verified">Locked &amp; Saved</span>
+            <span class="meta-label">Drawn On</span>
+            <span class="meta-value" id="meta-drawn-time"></span>
           </div>
         </div>
 

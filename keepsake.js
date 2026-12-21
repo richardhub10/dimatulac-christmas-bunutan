@@ -42,7 +42,7 @@
     return size;
   }
 
-  function generateAndDownloadTicket({ giver, recipient, drawnDateText, seed }) {
+  function generateAndDownloadTicket({ giver, recipient, budget, drawnDateText, seed }) {
     const W = 1080;
     const H = 1350;
     const canvas = document.createElement('canvas');
@@ -174,10 +174,11 @@
     ctx.fillStyle = '#8b6512';
     ctx.fillText(recipient.family, W / 2, cardY + 318);
 
-    // Pool badge
+    // Pool & budget badge
     ctx.fillStyle = '#5a6b62';
     ctx.font = '600 24px "Plus Jakarta Sans", -apple-system, sans-serif';
-    ctx.fillText(`${giver.group} Secret Santa Pool  •  Locked & Verified`, W / 2, cardY + 412);
+    const budgetPart = budget ? `  •  Budget: ${budget}` : '';
+    ctx.fillText(`${giver.group} Pool${budgetPart}  •  Locked & Verified`, W / 2, cardY + 412);
 
     // 6. Footer Details
     ctx.fillStyle = '#f3d57a';
